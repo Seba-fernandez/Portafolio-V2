@@ -30,6 +30,9 @@
   --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* Sin destello azul del navegador al tocar, y selección con los colores del panel. */
+*, *::before, *::after { -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--coral); color: var(--slate); }
 body { font-family: var(--font); background: var(--bg); color: var(--slate); line-height: 1.5; -webkit-font-smoothing: antialiased; }
 [hidden] { display: none !important; }
 button, input, select, textarea { font: inherit; color: inherit; }

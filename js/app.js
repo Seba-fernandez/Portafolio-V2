@@ -129,6 +129,7 @@
     'hero.strip': 'Software Engineer ✳ Applied AI ✳ Product · Performance · Accessibility ✳ ',
     'hero.intro': '<strong>Software Engineer · Applied AI, product and web performance.</strong> I work with clients end to end: I understand the problem, build the solution and leave it running in production.',
     'aria.stats': 'Quick facts',
+    'aria.social': 'Social links',
     'hero.years': 'years of training and practice',
     'hero.ux': '& performance',
     'hero.live': 'live projects',
