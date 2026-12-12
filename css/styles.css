@@ -142,6 +142,8 @@
 
 /* ═════════ 02 · BASE ═════════ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* Sin destello azul del navegador al tocar links y botones (iOS/Android). */
+*, *::before, *::after { -webkit-tap-highlight-color: transparent; }
 
 html {
   scroll-behavior: smooth;
@@ -441,7 +443,7 @@ p { text-wrap: pretty; }
    base = sube --shift; down = baja --shift. La cinta se despliega con clip-path (no con scale: su pivote
    es el mismo del rotate y GSAP la reescribe al inclinarla). Solo transform/opacity/clip-path, así no
    pisan el `rotate` de .stat/.avail/.badge__spin ni el `translate` de .nav. */
-.js .hero__top > *, .js .hero__badge, .js .hero__stats .stat {
+.js .hero__top > :not(.hero__social), .js .hero__badge, .js .hero__stats .stat, .js .hero__social .social-btn {
   animation: hero-in 0.14s var(--ease) both, hero-stamp var(--t-stamp) var(--ease) both;
   animation-delay: var(--hd, 120ms);
 }
@@ -450,6 +452,9 @@ p { text-wrap: pretty; }
 .js .hero__stats .stat:nth-child(1) { --hd: 150ms; }
 .js .hero__stats .stat:nth-child(2) { --hd: 195ms; }
 .js .hero__stats .stat:nth-child(3) { --hd: 240ms; }
+.js .hero__social li:nth-child(1) .social-btn { --hd: 200ms; }
+.js .hero__social li:nth-child(2) .social-btn { --hd: 245ms; }
+.js .hero__social li:nth-child(3) .social-btn { --hd: 290ms; }
 .js .hero__intro { animation: hero-rise var(--t-in) var(--ease) both; }
 .js .nav { animation: hero-drop var(--t-in) var(--ease) 200ms both; }
 .js .hero__strip { animation: hero-wipe 0.6s var(--ease) 120ms backwards; }
@@ -700,20 +705,46 @@ html.is-locked, html.is-locked body { overflow: hidden; }
   gap: var(--s-4); flex-wrap: wrap;
 }
 .hero__intro { max-width: 34rem; font-size: var(--body-lg); line-height: 1.5; }
-.hero__stats { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+/* ---------- Datos del hero (ficha técnica, no botones) ----------
+   Sin píldora, sin relleno, sin sombra y sin rotación: esas tres señales leen como "presionable"
+   y la píldora rellena ya significa clickeable en el resto del sitio (.pill-btn, .btn, redes).
+   Acá el dato es tipografía: número grande arriba, etiqueta en una sola línea abajo (nowrap),
+   y una regla de color por columna, que separa sin contener. */
+.hero__stats { display: flex; align-items: flex-start; gap: clamp(1.1rem, 2.4vw, 2.25rem); flex-wrap: nowrap; }
 .stat {
-  display: inline-flex; align-items: baseline; gap: 0.4em;
-  padding: 0.55rem 1.1rem 0.6rem 0.9rem;
-  border-radius: 999px;
-  color: var(--slate);
-  box-shadow: inset 0 0 0 2px var(--slate), 4px 4px 0 var(--shadow);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.2em;
+  padding: 0.55rem 0 0; border-radius: 0; background: none; box-shadow: none; rotate: 0deg;
+  border-top: 3px solid var(--slate);
+  /* Sin relleno el texto ya no va sobre la píldora de color: toma el color de lectura del tema
+     (con `color: var(--slate)` quedaba invisible en modo oscuro). */
+  color: var(--fg);
   font-size: var(--small); font-weight: 800; font-stretch: 90%;
   text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap;
 }
-.stat__n { font-size: 1.55em; font-weight: 900; font-stretch: 118%; line-height: 1; }
-.stat--sage  { background: var(--sage);  rotate: -2deg; }
-.stat--peach { background: var(--peach); rotate: 1.5deg; }
-.stat--coral { background: var(--coral); rotate: -1deg; }
+.stat > span:last-child { font-size: 0.85em; letter-spacing: 0.05em; opacity: 0.72; }
+.stat__n { font-size: 2.5em; font-weight: 900; font-stretch: 118%; line-height: 0.92; letter-spacing: 0; }
+.stat--sage  { border-top-color: var(--sage); }
+.stat--peach { border-top-color: var(--peach); }
+.stat--coral { border-top-color: var(--coral); }
+
+/* ---------- Redes del hero ----------
+   Viven en .hero__top. En escritorio bajan a su propia línea (flex-basis 100%): quedan arriba
+   del nombre y al ras del gutter, alineadas con la "S". Hasta 900px siguen en su propia línea
+   pero alineadas a la derecha, al ras del gutter opuesto y justo arriba del nombre. */
+.hero__social { display: flex; align-items: center; gap: 0.6rem; list-style: none; flex-basis: 100%; margin-top: 0.25rem; }
+.social-btn {
+  display: grid; place-items: center; flex: none;
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  color: var(--slate);
+  box-shadow: inset 0 0 0 2px var(--slate), 4px 4px 0 var(--shadow);
+  transition: background-color var(--t-ui), color var(--t-ui), box-shadow var(--t-ui), rotate 0.3s var(--ease), scale var(--t-ui) var(--ease);
+}
+.social-btn svg { width: 1.15rem; height: 1.15rem; fill: currentColor; display: block; }
+.social-btn--li { background: var(--sage);  rotate: -2deg; }
+.social-btn--gh { background: var(--peach); rotate: 1.5deg; }
+.social-btn--x  { background: var(--coral); rotate: -1deg; }
+.social-btn:hover, .social-btn:focus-visible { scale: 1.08; rotate: 0deg; }
+.social-btn:active { scale: 0.92; transition-duration: var(--t-press); }
 
 /* trama de historieta (decorativa) */
 .hero::after {
@@ -735,10 +766,22 @@ html.is-locked, html.is-locked body { overflow: hidden; }
   .hero__top { position: static; margin-bottom: var(--s-5); }
   .hero__badge { display: none; }
 }
+@media (max-width: 900px) {
+  /* Mobile: misma línea propia, pero alineadas a la derecha, pegadas al gutter y justo arriba del nombre. */
+  .hero__social { justify-content: flex-end; margin-top: 0.85rem; }
+}
+@media (max-width: 700px) {
+  /* Los tres datos no entran en una fila sin partir la etiqueta: pasan a columna,
+     cada uno en su renglón, número y etiqueta sobre la misma base. */
+  .hero__stats { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .stat { flex-direction: row; align-items: baseline; gap: 0.5em; padding-top: 0.4rem; }
+  .stat__n { font-size: 1.9em; }
+}
 @media (max-width: 560px) {
   .hero__badge, .hero__coords { display: none; }
   .hero__top { margin-bottom: var(--s-4); }
-  .hero__stats { gap: 0.6rem; }
+  .social-btn { width: 2.5rem; height: 2.5rem; }
+  .social-btn svg { width: 1.05rem; height: 1.05rem; }
 }
 
 /* ---------- Manifiesto ---------- */
@@ -1300,7 +1343,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
   .rv { opacity: 1 !important; transform: none !important; scale: none !important; filter: none !important; }
   .js .manifesto__text .word { --ink: 1; }
   /* Entrada del hero: sin animación, todo en su estado final (el retardo seguiría ocultándolo) */
-  .js .hero__top > *, .js .hero__badge, .js .hero__stats .stat, .js .hero__intro, .js .nav, .js .hero__strip,
+  .js .hero__top > :not(.hero__social), .js .hero__badge, .js .hero__stats .stat, .js .hero__social .social-btn, .js .hero__intro, .js .nav, .js .hero__strip,
   .js:not(.rv-ready) .hero__line { animation: none !important; opacity: 1; }
 }
 
