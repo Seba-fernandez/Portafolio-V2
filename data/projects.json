@@ -127,8 +127,8 @@
         ]
       },
       "note": {
-        "es": "Resultado: cargar un catálogo nuevo pasó de una o dos semanas a menos de media hora. 96/100 en la prueba de velocidad de Google en celular, y pruebas en Safari, Chrome y Firefox antes de cada publicación.",
-        "en": "Result: loading a new catalog went from one or two weeks to under half an hour. 96/100 on Google's mobile speed test, and tested in Safari, Chrome and Firefox before every release."
+        "es": "Resultado: cargar un catálogo nuevo pasó de una o dos semanas a menos de media hora. 100/100 en la prueba de velocidad de Google en celular (medido el 11/12/2026), y pruebas en Safari, Chrome y Firefox antes de cada publicación.",
+        "en": "Result: loading a new catalog went from one or two weeks to under half an hour. 100/100 on Google's mobile speed test (measured on 11 Dec 2026), and tested in Safari, Chrome and Firefox before every release."
       },
       "stack": [
         "React",
@@ -199,7 +199,7 @@
         "WhatsApp click-to-chat",
         "Vercel"
       ],
-      "live": "https://grupo-cespad-actualizacion.vercel.app/",
+      "live": "https://grupocespad.com/",
       "code": "https://github.com/Seba-fernandez/Grupo-Cespad-actualizacion",
       "alt": {
         "es": "el sitio Grupo CESPAD",
