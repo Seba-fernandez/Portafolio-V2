@@ -197,10 +197,11 @@ loginForm.addEventListener('submit', async (e) => {
   btn.textContent = 'Conectando…';
   try {
     await connect(token, branch);
-    const remember = $('#rememberInput').checked;
+    // El token vive solo en esta pestaña (sessionStorage): se borra al cerrarla.
+    // Nunca en localStorage, donde quedaría guardado y legible por cualquier script del sitio.
     try {
-      (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, token);
-      (remember ? sessionStorage : localStorage).removeItem(TOKEN_KEY);
+      sessionStorage.setItem(TOKEN_KEY, token);
+      localStorage.removeItem(TOKEN_KEY);
       localStorage.setItem(BRANCH_KEY, branch);
     } catch { /* modo privado */ }
     startApp();
@@ -825,10 +826,10 @@ window.addEventListener('beforeunload', (e) => {
   let token = '';
   let branch = 'main';
   try {
-    token = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || '';
+    // Un token que haya quedado de la versión anterior (que lo guardaba en localStorage) se borra.
+    localStorage.removeItem(TOKEN_KEY);
+    token = sessionStorage.getItem(TOKEN_KEY) || '';
     branch = localStorage.getItem(BRANCH_KEY) || 'main';
-    // Recordar viene marcado: solo queda sin marcar si la última vez elegiste no recordar.
-    $('#rememberInput').checked = !sessionStorage.getItem(TOKEN_KEY);
   } catch { /* modo privado */ }
   $('#branchInput').value = branch;
   if (!token) { $('#tokenInput').focus(); return; }

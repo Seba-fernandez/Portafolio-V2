@@ -46,6 +46,9 @@ screenshots — no backend, no extra services.
 - **Access:** a GitHub fine-grained token with *Contents: Read and write* on this repo only.
   Anyone else who finds `/panel` just sees a login. The page is never linked from the site and
   is served with `noindex` (meta tag + `X-Robots-Tag` header in `vercel.json`).
+  The token lives only in `sessionStorage` (it is gone when the tab closes) and the whole site is
+  served with a strict Content-Security-Policy, so no third-party script can run and read it.
+  Give the token a short expiration (30 days or less).
 - **Screenshots:** upload a desktop capture (1440×900, ideally @2x) and a mobile one (390×844,
   ideally @3x). The browser crops them from the top and generates every WebP size.
 - **Save & publish:** one commit with `data/projects.json`, the regenerated `index.html` and the
