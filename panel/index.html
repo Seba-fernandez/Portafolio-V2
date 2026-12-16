@@ -27,10 +27,6 @@
         <span class="field__label">Rama</span>
         <input id="branchInput" type="text" required spellcheck="false" value="main">
       </label>
-      <label class="check">
-        <input id="rememberInput" type="checkbox">
-        <span>Recordar en este dispositivo</span>
-      </label>
 
       <p class="error" id="loginError" role="alert" hidden></p>
       <button class="btn btn--primary" type="submit" id="loginBtn">Entrar</button>
@@ -40,8 +36,9 @@
         <ol>
           <li>En GitHub: <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
           <li><b>Repository access:</b> “Only select repositories” → <b>Portafolio-V2</b>.</li>
+          <li><b>Expiration:</b> 30 días o menos. Cuando vence, creás otro.</li>
           <li><b>Permissions → Repository permissions → Contents:</b> “Read and write”. Nada más.</li>
-          <li>Copiá el token y pegalo acá. Si lo perdés o se filtra, lo borrás en GitHub y creás otro.</li>
+          <li>Copiá el token y pegalo acá. Queda guardado solo mientras esta pestaña esté abierta. Si lo perdés o se filtra, lo borrás en GitHub y creás otro.</li>
         </ol>
       </details>
     </form>

@@ -134,6 +134,21 @@ function main() {
     }
   }
 
+  // 4) Todo <script> en línea tiene que estar permitido por la CSP de vercel.json (por su hash).
+  //    Si se edita el script del tema sin actualizar la CSP, el navegador lo bloquearía en silencio:
+  //    mejor que falle el build y avise qué hash poner.
+  const csp = (JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8')).headers || [])
+    .flatMap((h) => h.headers)
+    .find((h) => h.key === 'Content-Security-Policy')?.value || '';
+  for (const rel of textos.filter((r) => extname(r) === '.html')) {
+    const txt = readFileSync(join(OUT, rel), 'utf8');
+    for (const m of txt.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (/type="application\/(ld\+)?json"/.test(m[1])) continue; // datos, no se ejecutan
+      const hash = `'sha256-${createHash('sha256').update(m[2], 'utf8').digest('base64')}'`;
+      if (!csp.includes(hash)) errores.push(`${rel}: script en línea sin permiso en la CSP de vercel.json; agregá ${hash} a script-src`);
+    }
+  }
+
   if (errores.length) {
     console.error('El build no se completó:\n  - ' + errores.join('\n  - '));
     process.exit(1);
