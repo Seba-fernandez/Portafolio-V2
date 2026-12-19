@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{const button=document.getElementById("print-cv");if(button)button.addEventListener("click",()=>window.print());});
