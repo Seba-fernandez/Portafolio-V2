@@ -114,6 +114,13 @@ Push to GitHub and import in [Vercel](https://vercel.com), or `vercel --prod`. V
 forever; `index.html` is revalidated on every visit. `dist/` is in `.gitignore`: never edit it.
 Locally, `npx serve .` still serves the source as it is, with the unhashed names.
 
+**Guardrail.** The `Build` GitHub Action runs the same `node scripts/build.mjs` on every pull
+request and every push to `main`, and fails if a page points to a file that does not exist.
+Upload files that depend on each other (a page and its CSS/JS) in **one commit**, or on a branch
+with a PR. On 2026-12-19 five CV files were pushed to `main` one by one: the first commits
+linked to `cv.css` and `print.js` before they existed, so those intermediate deploys failed
+(the last commit deployed fine and production was never broken).
+
 ---
 
 <details>
@@ -122,6 +129,12 @@ Locally, `npx serve .` still serves the source as it is, with the unhashed names
 Portfolio personal de Juan Sebastián Fernandez (Córdoba, AR). Diseño editorial brutalist con
 tipografía cinética y la combinación Nº 166 del diccionario de color de Sanzo Wada, en
 HTML/CSS/JS vanilla + GSAP, sin dependencias. Vercel corre `node scripts/build.mjs` al publicar (nombres con hash y caché).
+
+**Baranda.** La acción `Build` de GitHub corre ese mismo build en cada PR y en cada push a `main`,
+y falla si una página apunta a un archivo que no existe. Los archivos que dependen entre sí (una
+página y su CSS o JS) se suben en un solo commit, o en una rama con PR: el 19 de diciembre los
+5 archivos del CV se subieron a `main` de a uno y los deploys intermedios fallaron (el último
+salió bien y producción nunca se rompió).
 
 **Sumar un proyecto:** desde el panel privado en `/panel` (token de GitHub con permiso de
 escritura solo sobre este repo), o a mano: editar `data/projects.json`, agregar las capturas en
