@@ -182,7 +182,7 @@
     'xp.head': 'Experience',
     'xp1.when': '2026 · Whokena · Freelance contract',
     'xp1.role': 'Software Engineer · Applied AI',
-    'xp1.1': 'I built features for applied AI products, working directly with the founder. Projects under confidentiality.',
+    'xp1.1': 'I built features for applied AI products. Projects under confidentiality.',
     'xp1.2': 'I took part in the full cycle of each delivery: analysis, development, testing and release.',
     'xp1.3': 'I worked with TypeScript, Next.js and React, and integrated language models with credentials and validation kept on the server side.',
     'xp2.when': 'Since March 2026 · Client projects',
