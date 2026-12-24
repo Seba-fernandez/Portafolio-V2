@@ -114,6 +114,9 @@ Push to GitHub and import in [Vercel](https://vercel.com), or `vercel --prod`. V
 forever; `index.html` is revalidated on every visit. `dist/` is in `.gitignore`: never edit it.
 Locally, `npx serve .` still serves the source as it is, with the unhashed names.
 
+**CV.** Edit `cv/es.html` and `cv/en.html`. Once on `main`, the `CV` action regenerates the PDFs with
+`node scripts/build-cv.mjs`; it fails if either one runs past a single page.
+
 **Guardrail.** The `Build` GitHub Action runs the same `node scripts/build.mjs` on every pull
 request and every push to `main`, and fails if a page points to a file that does not exist.
 Upload files that depend on each other (a page and its CSS/JS) in **one commit**, or on a branch
@@ -135,6 +138,9 @@ y falla si una página apunta a un archivo que no existe. Los archivos que depen
 página y su CSS o JS) se suben en un solo commit, o en una rama con PR: el 19 de diciembre los
 5 archivos del CV se subieron a `main` de a uno y los deploys intermedios fallaron (el último
 salió bien y producción nunca se rompió).
+
+**CV.** Se edita `cv/es.html` y `cv/en.html`. Al llegar a `main`, la acción `CV` regenera los PDF con
+`node scripts/build-cv.mjs`; falla si alguno pasa de una página.
 
 **Sumar un proyecto:** desde el panel privado en `/panel` (token de GitHub con permiso de
 escritura solo sobre este repo), o a mano: editar `data/projects.json`, agregar las capturas en

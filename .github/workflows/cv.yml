@@ -1,0 +1,53 @@
+# Mantiene los PDF del CV iguales a cv/es.html y cv/en.html.
+# En un PR solo comprueba que cada CV entre en una página. En main regenera los PDF y los commitea.
+# El commit usa el token de la acción, que no dispara otras acciones: no hay bucle.
+name: CV
+
+on:
+  pull_request:
+    paths: ['cv/*.html', 'cv/cv.css', 'scripts/build-cv.mjs', '.github/workflows/cv.yml']
+  push:
+    branches: [main]
+    paths: ['cv/*.html', 'cv/cv.css', 'scripts/build-cv.mjs', '.github/workflows/cv.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cv-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  comprobar:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node scripts/build-cv.mjs
+
+  publicar:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node scripts/build-cv.mjs
+      - name: Commitear los PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cv/*.pdf
+          git diff --cached --quiet && exit 0
+          git commit -m "cv: regenera los PDF"
+          git push
